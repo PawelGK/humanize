@@ -612,3 +612,17 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
         space = " "
 
     return f"{value_}{space}{ordinal_}{unit}"
+
+
+def naturalpercentage(value: float, decimals: int = 1) -> str:
+    """Convert a decimal fraction into a readable percentage.
+
+    Examples:
+        naturalpercentage(0.856) -> "85.6%"
+        naturalpercentage(0.5) -> "50.0%"
+        naturalpercentage(0.12345, 2) -> "12.35%"
+    """
+    if not isinstance(decimals, int) or decimals < 0:
+        raise ValueError("decimals must be a non-negative integer")
+
+    return f"{value:.{decimals}%}"
